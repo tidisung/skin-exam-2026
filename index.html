@@ -1,0 +1,1498 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>법정 감염병 1·2·3급 초고속 암기 퀴즈</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+            touch-action: manipulation;
+            -webkit-tap-highlight-color: transparent;
+            overscroll-behavior: none;
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0.96); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        @keyframes shakeHard {
+            0%, 100% { transform: translateX(0); }
+            15% { transform: translateX(-10px) rotate(-1.5deg); }
+            30% { transform: translateX(10px) rotate(1.5deg); }
+            45% { transform: translateX(-8px); }
+            60% { transform: translateX(8px); }
+            75% { transform: translateX(-4px); }
+        }
+
+        @keyframes megaBounceArrow {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-14px) scale(1.15); }
+        }
+
+        @keyframes neonBluePulse {
+            0%, 100% {
+                box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.95), 0 0 24px 8px rgba(37, 99, 235, 0.85);
+                transform: scale(1.04);
+            }
+            50% {
+                box-shadow: 0 0 0 8px rgba(96, 165, 250, 1), 0 0 38px 14px rgba(59, 130, 246, 0.95);
+                transform: scale(1.09);
+            }
+        }
+
+        @keyframes bubblePop {
+            0% { transform: scale(0.8) translateY(6px); opacity: 0; }
+            75% { transform: scale(1.04) translateY(-1px); opacity: 1; }
+            100% { transform: scale(1) translateY(0); opacity: 1; }
+        }
+
+        .animate-pop {
+            animation: popIn 0.16s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .animate-shake-hard {
+            animation: shakeHard 0.34s ease-in-out;
+        }
+
+        .animate-mega-arrow {
+            animation: megaBounceArrow 0.52s ease-in-out infinite;
+        }
+
+        .neon-blue-target {
+            animation: neonBluePulse 0.68s ease-in-out infinite;
+            background: linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%) !important;
+            border-color: #93C5FD !important;
+            color: #FFFFFF !important;
+            z-index: 45;
+        }
+
+        .animate-bubble {
+            animation: bubblePop 0.18s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+
+        .drag-chip {
+            touch-action: none;
+            user-select: none;
+            -webkit-user-select: none;
+            cursor: grab;
+        }
+
+        .drag-chip:active {
+            cursor: grabbing;
+        }
+    </style>
+</head>
+<body class="bg-slate-100 text-slate-900 min-h-screen flex flex-col justify-between selection:bg-blue-200 relative overflow-x-hidden">
+
+    <!-- 오답 시 화면 전체 집중용 어두운 스포트라이트 오버레이 -->
+    <div id="spotlightOverlay" class="hidden fixed inset-0 bg-slate-950/65 z-30 transition-opacity duration-150 pointer-events-none"></div>
+
+    <!-- 상단 헤더 -->
+    <header class="bg-white/95 backdrop-blur border-b border-slate-200 sticky top-0 z-20">
+        <div class="max-w-xl mx-auto px-4 py-2.5 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+                <span class="bg-blue-600 text-white text-xs font-black px-2 py-1 rounded-lg tracking-tight shrink-0">필기 대비</span>
+                <h1 class="font-extrabold text-sm sm:text-base text-slate-800 truncate">법정 감염병 1·2·3급</h1>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+                <button id="soundToggleBtn" onclick="toggleSound()" class="text-xs font-bold bg-slate-100 hover:bg-slate-200 active:scale-95 text-slate-700 px-2.5 py-1.5 rounded-lg transition">
+                    🔊 소리
+                </button>
+                <button id="homeBtn" onclick="goHome()" class="hidden text-xs font-bold bg-slate-100 hover:bg-slate-200 active:scale-95 text-slate-700 px-2.5 py-1.5 rounded-lg transition">
+                    처음으로
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- 메인 컨테이너 -->
+    <main class="flex-1 w-full max-w-xl mx-auto px-3.5 sm:px-4 py-3 sm:py-5 flex flex-col justify-center">
+
+        <!-- ========================================================= -->
+        <!-- 1. 시작 화면 -->
+        <!-- ========================================================= -->
+        <div id="startScreen" class="bg-white rounded-3xl shadow-lg p-5 sm:p-7 animate-pop border border-slate-200/80">
+            <div class="text-center mb-5">
+                <h2 class="text-xl sm:text-2xl font-black text-slate-900">법정 감염병 1·2·3급 암기</h2>
+            </div>
+
+            <!-- 등급별 위험도 가이드 -->
+            <div class="bg-slate-50 rounded-2xl p-3.5 mb-5 border border-slate-200/80 space-y-2 text-xs sm:text-sm">
+                <div class="flex items-center justify-between">
+                    <span class="bg-rose-600 text-white font-black px-2.5 py-0.5 rounded-md">제1급</span>
+                    <span class="font-extrabold text-rose-600">"매우 위험해!! 🚨"</span>
+                </div>
+                <div class="flex items-center justify-between">
+                    <span class="bg-amber-500 text-white font-black px-2.5 py-0.5 rounded-md">제2급</span>
+                    <span class="font-extrabold text-amber-600">"좀 위험해!! ⚠️"</span>
+                </div>
+                <div class="flex items-center justify-between">
+                    <span class="bg-emerald-600 text-white font-black px-2.5 py-0.5 rounded-md">제3급</span>
+                    <span class="font-extrabold text-emerald-600">"괜찮아 이정도는… 😌"</span>
+                </div>
+            </div>
+
+            <!-- 모드 선택 버튼 -->
+            <div class="space-y-2.5">
+                <button onclick="startQuiz('core')" class="w-full bg-blue-600 hover:bg-blue-700 active:scale-[0.98] text-white font-bold py-4 px-5 rounded-2xl shadow-lg shadow-blue-200 transition flex items-center justify-between">
+                    <span class="text-base sm:text-lg font-black">핵심 빈출 25선</span>
+                    <span class="bg-white/20 px-3 py-1 rounded-xl text-sm font-bold">시작 →</span>
+                </button>
+
+                <button onclick="startQuiz('all')" class="w-full bg-slate-800 hover:bg-slate-900 active:scale-[0.98] text-white font-bold py-4 px-5 rounded-2xl shadow-md transition flex items-center justify-between">
+                    <span class="text-base sm:text-lg font-black">전체 45종 정복</span>
+                    <span class="bg-white/15 px-3 py-1 rounded-xl text-sm font-bold">시작 →</span>
+                </button>
+
+                <div class="grid grid-cols-2 gap-2.5">
+                    <button onclick="launchStandaloneDragGame()" class="bg-indigo-50 hover:bg-indigo-100 border-2 border-indigo-200 active:scale-[0.98] text-indigo-900 font-black py-3.5 px-3 rounded-2xl transition text-center text-xs sm:text-sm">
+                        📦 6개 랜덤 드래그
+                    </button>
+
+                    <button onclick="launchStandaloneLineGame()" class="bg-teal-50 hover:bg-teal-100 border-2 border-teal-200 active:scale-[0.98] text-teal-900 font-black py-3.5 px-3 rounded-2xl transition text-center text-xs sm:text-sm">
+                        ✏️ 3개 선 연결
+                    </button>
+                </div>
+
+                <button onclick="openAccumulatedSummary()" class="w-full bg-rose-50 hover:bg-rose-100 border-2 border-rose-200 active:scale-[0.98] text-rose-800 font-bold py-3.5 px-5 rounded-2xl transition flex items-center justify-between">
+                    <span class="text-sm sm:text-base font-black">📋 오답 급수별 요약표 (<span id="savedTotalWrongBadge">0종</span>)</span>
+                    <span class="bg-rose-200/80 px-3 py-1 rounded-xl text-xs sm:text-sm font-bold">보기 →</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- ========================================================= -->
+        <!-- 2. 초고속 스피드 퀴즈 화면 -->
+        <!-- ========================================================= -->
+        <div id="quizScreen" class="hidden space-y-3.5">
+            <!-- 상단 진행도 -->
+            <div class="bg-white rounded-2xl p-3 shadow-sm border border-slate-200/80">
+                <div class="flex items-center justify-between text-xs sm:text-sm font-bold mb-1.5">
+                    <div class="flex items-center gap-2">
+                        <span id="modeBadge" class="bg-blue-50 text-blue-600 px-2.5 py-0.5 rounded-lg font-extrabold">핵심 25선</span>
+                        <span class="text-slate-600"><span id="currentIndexText" class="text-blue-600 text-base font-black">1</span> / <span id="totalCountText">25</span></span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span id="comboBadge" class="hidden bg-blue-100 text-blue-800 px-2.5 py-0.5 rounded-lg font-black">🔥 0연속</span>
+                        <span class="text-slate-500">정답률 <span id="accuracyText" class="text-slate-800 font-black">0%</span></span>
+                    </div>
+                </div>
+                <div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
+                    <div id="progressBar" class="bg-blue-600 h-full rounded-full transition-all duration-150" style="width: 4%"></div>
+                </div>
+            </div>
+
+            <!-- 중앙 병명 카드 -->
+            <div id="questionCard" class="bg-white rounded-3xl shadow-lg border-2 border-transparent transition-all duration-150 relative z-20 px-5 py-9 sm:px-8 sm:py-11 text-center flex flex-col items-center justify-center min-h-[210px] sm:min-h-[240px]">
+                <h2 id="diseaseName" class="text-3xl sm:text-5xl font-black text-slate-900 break-keep leading-tight tracking-tight">
+                    결핵
+                </h2>
+                <p id="diseaseTurkish" class="mt-2.5 text-sm sm:text-base font-medium text-slate-400 break-keep">
+                    Tüberküloz / Verem
+                </p>
+
+                <!-- 등급 위험도 말풍선 -->
+                <div id="speechBubbleBox" class="hidden mt-4 animate-bubble">
+                    <div id="speechBubbleHeader" class="inline-block px-5 py-2 rounded-2xl font-black text-base sm:text-xl shadow-md">
+                    </div>
+                </div>
+            </div>
+
+            <!-- 제1급 / 제2급 / 제3급 버튼 -->
+            <div class="grid grid-cols-3 gap-2.5 sm:gap-3.5 pt-14 relative z-40">
+                <!-- 제1급 -->
+                <div class="relative flex flex-col items-center">
+                    <div id="arrowGrade1" class="hidden absolute -top-20 z-50 flex flex-col items-center animate-mega-arrow pointer-events-none">
+                        <div class="bg-gradient-to-r from-red-600 via-amber-500 to-red-600 text-white text-xs sm:text-sm font-black px-3 py-1 rounded-full shadow-xl border-2 border-white whitespace-nowrap">
+                            🚨 여기가 정답! 터치!
+                        </div>
+                        <span class="text-4xl sm:text-5xl leading-none drop-shadow-[0_4px_6px_rgba(0,0,0,0.65)]">👇</span>
+                    </div>
+                    <button id="btnGrade1" onclick="handleGradeClick(1)" class="w-full grade-btn bg-white hover:bg-slate-50 active:scale-95 border-2 border-slate-300 rounded-2xl py-6 sm:py-7 px-2 shadow-md transition-transform duration-75 flex items-center justify-center relative">
+                        <span class="text-2xl sm:text-3xl font-black text-slate-800">제1급</span>
+                    </button>
+                </div>
+
+                <!-- 제2급 -->
+                <div class="relative flex flex-col items-center">
+                    <div id="arrowGrade2" class="hidden absolute -top-20 z-50 flex flex-col items-center animate-mega-arrow pointer-events-none">
+                        <div class="bg-gradient-to-r from-red-600 via-amber-500 to-red-600 text-white text-xs sm:text-sm font-black px-3 py-1 rounded-full shadow-xl border-2 border-white whitespace-nowrap">
+                            🚨 여기가 정답! 터치!
+                        </div>
+                        <span class="text-4xl sm:text-5xl leading-none drop-shadow-[0_4px_6px_rgba(0,0,0,0.65)]">👇</span>
+                    </div>
+                    <button id="btnGrade2" onclick="handleGradeClick(2)" class="w-full grade-btn bg-white hover:bg-slate-50 active:scale-95 border-2 border-slate-300 rounded-2xl py-6 sm:py-7 px-2 shadow-md transition-transform duration-75 flex items-center justify-center relative">
+                        <span class="text-2xl sm:text-3xl font-black text-slate-800">제2급</span>
+                    </button>
+                </div>
+
+                <!-- 제3급 -->
+                <div class="relative flex flex-col items-center">
+                    <div id="arrowGrade3" class="hidden absolute -top-20 z-50 flex flex-col items-center animate-mega-arrow pointer-events-none">
+                        <div class="bg-gradient-to-r from-red-600 via-amber-500 to-red-600 text-white text-xs sm:text-sm font-black px-3 py-1 rounded-full shadow-xl border-2 border-white whitespace-nowrap">
+                            🚨 여기가 정답! 터치!
+                        </div>
+                        <span class="text-4xl sm:text-5xl leading-none drop-shadow-[0_4px_6px_rgba(0,0,0,0.65)]">👇</span>
+                    </div>
+                    <button id="btnGrade3" onclick="handleGradeClick(3)" class="w-full grade-btn bg-white hover:bg-slate-50 active:scale-95 border-2 border-slate-300 rounded-2xl py-6 sm:py-7 px-2 shadow-md transition-transform duration-75 flex items-center justify-center relative">
+                        <span class="text-2xl sm:text-3xl font-black text-slate-800">제3급</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========================================================= -->
+        <!-- 3A. 중간 미니게임 ①: 완전 랜덤 6개 드래그 & 드롭 / 탭 분류 -->
+        <!-- ========================================================= -->
+        <div id="dragGameScreen" class="hidden bg-white rounded-3xl shadow-xl p-3.5 sm:p-5 animate-pop border-2 border-indigo-200 space-y-3">
+            <div class="flex items-center justify-between">
+                <span class="bg-indigo-600 text-white text-xs font-black px-2.5 py-1 rounded-lg">📦 6개 랜덤 분류</span>
+                <span class="text-xs sm:text-sm font-black text-indigo-700 bg-indigo-50 px-3 py-1 rounded-full">
+                    완료 <span id="dragSolvedCount">0</span> / 6
+                </span>
+            </div>
+
+            <!-- 대기 중인 병명 카드 6개 -->
+            <div class="bg-slate-50 rounded-2xl p-2.5 border border-slate-200 min-h-[112px]">
+                <div id="dragPool" class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                </div>
+            </div>
+
+            <!-- 1급 / 2급 / 3급 드롭 바구니 3개 -->
+            <div class="grid grid-cols-3 gap-2 sm:gap-2.5">
+                <div id="dropZone1" data-grade="1" onclick="handleZoneTap(1)" class="drop-zone bg-rose-50/90 border-2 border-dashed border-rose-400 rounded-2xl p-2 min-h-[175px] flex flex-col transition-all cursor-pointer active:scale-[0.99]">
+                    <div class="text-center pb-1.5 mb-1.5 border-b border-rose-200 pointer-events-none">
+                        <div class="font-black text-rose-700 text-sm sm:text-base">제1급</div>
+                    </div>
+                    <div id="lockedList1" class="space-y-1.5 flex-1 pointer-events-none"></div>
+                </div>
+
+                <div id="dropZone2" data-grade="2" onclick="handleZoneTap(2)" class="drop-zone bg-amber-50/90 border-2 border-dashed border-amber-400 rounded-2xl p-2 min-h-[175px] flex flex-col transition-all cursor-pointer active:scale-[0.99]">
+                    <div class="text-center pb-1.5 mb-1.5 border-b border-amber-200 pointer-events-none">
+                        <div class="font-black text-amber-700 text-sm sm:text-base">제2급</div>
+                    </div>
+                    <div id="lockedList2" class="space-y-1.5 flex-1 pointer-events-none"></div>
+                </div>
+
+                <div id="dropZone3" data-grade="3" onclick="handleZoneTap(3)" class="drop-zone bg-emerald-50/90 border-2 border-dashed border-emerald-400 rounded-2xl p-2 min-h-[175px] flex flex-col transition-all cursor-pointer active:scale-[0.99]">
+                    <div class="text-center pb-1.5 mb-1.5 border-b border-emerald-200 pointer-events-none">
+                        <div class="font-black text-emerald-700 text-sm sm:text-base">제3급</div>
+                    </div>
+                    <div id="lockedList3" class="space-y-1.5 flex-1 pointer-events-none"></div>
+                </div>
+            </div>
+
+            <div id="dragFeedbackToast" class="h-6 text-center text-xs sm:text-sm font-extrabold text-slate-500"></div>
+        </div>
+
+        <!-- ========================================================= -->
+        <!-- 3B. 중간 미니게임 ②: 3개 병명 선으로 연결하기 (10문제마다) -->
+        <!-- ========================================================= -->
+        <div id="lineGameScreen" class="hidden bg-white rounded-3xl shadow-xl p-4 sm:p-6 animate-pop border-2 border-teal-200 space-y-3.5">
+            <div class="flex items-center justify-between">
+                <span class="bg-teal-600 text-white text-xs font-black px-2.5 py-1 rounded-lg">✏️ 선 연결</span>
+                <span class="text-xs sm:text-sm font-black text-teal-700 bg-teal-50 px-3 py-1 rounded-full">
+                    연결 <span id="lineSolvedCount">0</span> / 3
+                </span>
+            </div>
+
+            <div id="lineBoardContainer" class="relative bg-slate-50 rounded-2xl p-3 sm:p-4 border border-slate-200 select-none touch-none">
+                <svg id="lineSvgCanvas" class="absolute inset-0 w-full h-full pointer-events-none z-10"></svg>
+
+                <div class="relative z-20 flex items-stretch justify-between gap-8 sm:gap-14">
+                    <div id="lineLeftCol" class="w-[56%] flex flex-col justify-between gap-3"></div>
+                    <div id="lineRightCol" class="w-[34%] flex flex-col justify-between gap-3"></div>
+                </div>
+            </div>
+
+            <div id="lineFeedbackToast" class="h-6 text-center text-xs sm:text-sm font-extrabold text-slate-500"></div>
+        </div>
+
+        <!-- ========================================================= -->
+        <!-- 4. 결과 및 오답 1급 · 2급 · 3급 요약표 화면 -->
+        <!-- ========================================================= -->
+        <div id="resultScreen" class="hidden bg-white rounded-3xl shadow-xl p-5 sm:p-7 animate-pop border border-slate-200/80">
+            <div class="text-center mb-5">
+                <div id="resultEmoji" class="text-5xl mb-2">🎉</div>
+                <h2 id="resultTitleText" class="text-2xl font-black text-slate-900">시험 완료!</h2>
+            </div>
+
+            <div id="scoreSummaryGrid" class="grid grid-cols-3 gap-2.5 mb-5 text-center">
+                <div class="bg-blue-50 rounded-2xl p-3 border border-blue-100">
+                    <div class="text-xs text-blue-600 font-bold mb-1">점수</div>
+                    <div id="finalScoreText" class="text-2xl font-black text-blue-700">84점</div>
+                </div>
+                <div class="bg-slate-50 rounded-2xl p-3 border border-slate-200/70">
+                    <div class="text-xs text-slate-500 font-bold mb-1">정답 수</div>
+                    <div id="finalCountText" class="text-2xl font-black text-slate-800">21 / 25</div>
+                </div>
+                <div class="bg-amber-50 rounded-2xl p-3 border border-amber-100">
+                    <div class="text-xs text-amber-600 font-bold mb-1">최고 연속</div>
+                    <div id="finalMaxComboText" class="text-2xl font-black text-amber-600">9연속</div>
+                </div>
+            </div>
+
+            <div class="mb-5">
+                <div class="flex items-center justify-between mb-2.5">
+                    <h3 id="categorizedHeaderTitle" class="text-sm sm:text-base font-black text-slate-800">
+                        📋 틀린 문제 (1급 · 2급 · 3급)
+                    </h3>
+                    <button id="clearSavedMistakesBtn" onclick="clearAllSavedMistakes()" class="hidden text-xs font-bold text-slate-400 hover:text-rose-600 underline">
+                        초기화
+                    </button>
+                </div>
+
+                <div id="perfectZeroMistakeBox" class="hidden bg-blue-50 border-2 border-blue-200 rounded-2xl p-5 text-center mb-3">
+                    <div class="text-3xl mb-1">🏆</div>
+                    <div class="font-black text-blue-900 text-base">틀린 병명이 없습니다!</div>
+                </div>
+
+                <div id="categorizedMistakeGrid" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                    <!-- 제1급 오답 칸 -->
+                    <div class="bg-rose-50/90 border-2 border-rose-200 rounded-2xl p-3 flex flex-col">
+                        <div class="flex items-center justify-between pb-2 mb-2 border-b border-rose-200">
+                            <span class="font-black text-rose-700 text-sm">제1급</span>
+                            <span id="wrongCountGrade1" class="text-xs font-black bg-rose-600 text-white px-2 py-0.5 rounded-full">0개</span>
+                        </div>
+                        <div id="wrongListGrade1" class="space-y-1.5 flex-1 min-h-[56px]"></div>
+                    </div>
+
+                    <!-- 제2급 오답 칸 -->
+                    <div class="bg-amber-50/90 border-2 border-amber-200 rounded-2xl p-3 flex flex-col">
+                        <div class="flex items-center justify-between pb-2 mb-2 border-b border-amber-200">
+                            <span class="font-black text-amber-700 text-sm">제2급</span>
+                            <span id="wrongCountGrade2" class="text-xs font-black bg-amber-500 text-white px-2 py-0.5 rounded-full">0개</span>
+                        </div>
+                        <div id="wrongListGrade2" class="space-y-1.5 flex-1 min-h-[56px]"></div>
+                    </div>
+
+                    <!-- 제3급 오답 칸 -->
+                    <div class="bg-emerald-50/90 border-2 border-emerald-200 rounded-2xl p-3 flex flex-col">
+                        <div class="flex items-center justify-between pb-2 mb-2 border-b border-emerald-200">
+                            <span class="font-black text-emerald-700 text-sm">제3급</span>
+                            <span id="wrongCountGrade3" class="text-xs font-black bg-emerald-600 text-white px-2 py-0.5 rounded-full">0개</span>
+                        </div>
+                        <div id="wrongListGrade3" class="space-y-1.5 flex-1 min-h-[56px]"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="space-y-2.5">
+                <button id="restartBtnInResult" onclick="restartCurrentMode()" class="w-full bg-blue-600 hover:bg-blue-700 active:scale-[0.98] text-white font-black py-4 px-5 rounded-2xl shadow-lg shadow-blue-200 transition">
+                    🔄 다시 풀기
+                </button>
+                <button onclick="goHome()" class="w-full bg-slate-100 hover:bg-slate-200 active:scale-[0.98] text-slate-700 font-bold py-3.5 px-5 rounded-2xl transition">
+                    처음 화면으로
+                </button>
+            </div>
+        </div>
+
+    </main>
+
+    <div class="h-2"></div>
+
+    <script>
+        /**
+         * 등급별 위험도 말풍선 설정
+         */
+        const GRADE_BUBBLE_CONFIG = {
+            1: {
+                speechText: "매우 위험해!! 🚨",
+                tailColorClass: "bg-rose-600 text-white"
+            },
+            2: {
+                speechText: "좀 위험해!! ⚠️",
+                tailColorClass: "bg-amber-500 text-white"
+            },
+            3: {
+                speechText: "괜찮아 이정도는… 😌",
+                tailColorClass: "bg-emerald-600 text-white"
+            }
+        };
+
+        /**
+         * 법정 감염병 45종 전체 데이터베이스 (제1급 13종 · 제2급 16종 · 제3급 16종)
+         */
+        const DISEASES = [
+            // ================= 제1급 감염병 (13종) =================
+            { id: "g1_1", name: "에볼라바이러스병", tr: "Ebola virüs hastalığı", grade: 1, core: true },
+            { id: "g1_2", name: "마버그열", tr: "Marburg ateşi", grade: 1, core: false },
+            { id: "g1_3", name: "라싸열", tr: "Lassa ateşi", grade: 1, core: false },
+            { id: "g1_4", name: "크리미안콩고출혈열", tr: "Kırım-Kongo kanamalı ateşi", grade: 1, core: false },
+            { id: "g1_5", name: "두창", tr: "Çiçek hastalığı", grade: 1, core: true },
+            { id: "g1_6", name: "페스트", tr: "Veba", grade: 1, core: true },
+            { id: "g1_7", name: "탄저", tr: "Şarbon", grade: 1, core: true },
+            { id: "g1_8", name: "보툴리눔독소증", tr: "Botulizm", grade: 1, core: true },
+            { id: "g1_9", name: "야토병", tr: "Tularemi", grade: 1, core: false },
+            { id: "g1_10", name: "중증급성호흡기증후군(SARS)", tr: "Ağır Akut Solunum Yolu Sendromu", grade: 1, core: true },
+            { id: "g1_11", name: "중동호흡기증후군(MERS)", tr: "Orta Doğu Solunum Sendromu", grade: 1, core: true },
+            { id: "g1_12", name: "신종인플루엔자", tr: "Yeni tip grip / Pandemik grip", grade: 1, core: false },
+            { id: "g1_13", name: "디프테리아", tr: "Difteri", grade: 1, core: true },
+
+            // ================= 제2급 감염병 (16종) =================
+            { id: "g2_1", name: "결핵", tr: "Tüberküloz / Verem", grade: 2, core: true },
+            { id: "g2_2", name: "수두", tr: "Suçiçeği", grade: 2, core: true },
+            { id: "g2_3", name: "홍역", tr: "Kızamık", grade: 2, core: true },
+            { id: "g2_4", name: "콜레라", tr: "Kolera", grade: 2, core: true },
+            { id: "g2_5", name: "장티푸스", tr: "Tifo", grade: 2, core: true },
+            { id: "g2_6", name: "파라티푸스", tr: "Paratifo", grade: 2, core: false },
+            { id: "g2_7", name: "세균성이질", tr: "Basilli dizanteri / Şigelloz", grade: 2, core: true },
+            { id: "g2_8", name: "장출혈성대장균감염증", tr: "Enterohemorajik E. coli enfeksiyonu", grade: 2, core: false },
+            { id: "g2_9", name: "A형간염", tr: "Hepatit A", grade: 2, core: true },
+            { id: "g2_10", name: "백일해", tr: "Boğmaca", grade: 2, core: true },
+            { id: "g2_11", name: "유행성이하선염", tr: "Kabakulak", grade: 2, core: true },
+            { id: "g2_12", name: "풍진", tr: "Kızamıkçık", grade: 2, core: true },
+            { id: "g2_13", name: "폴리오", tr: "Çocuk felci / Poliyomiyelit", grade: 2, core: false },
+            { id: "g2_14", name: "한센병", tr: "Cüzzam / Lepra", grade: 2, core: false },
+            { id: "g2_15", name: "성홍열", tr: "Kızıl", grade: 2, core: false },
+            { id: "g2_16", name: "E형간염", tr: "Hepatit E", grade: 2, core: false },
+
+            // ================= 제3급 감염병 (16종) =================
+            { id: "g3_1", name: "파상풍", tr: "Tetanoz", grade: 3, core: true },
+            { id: "g3_2", name: "B형간염", tr: "Hepatit B", grade: 3, core: true },
+            { id: "g3_3", name: "C형간염", tr: "Hepatit C", grade: 3, core: true },
+            { id: "g3_4", name: "일본뇌염", tr: "Japon ensefaliti", grade: 3, core: true },
+            { id: "g3_5", name: "말라리아", tr: "Sıtma", grade: 3, core: true },
+            { id: "g3_6", name: "레지오넬라증", tr: "Lejyoner hastalığı", grade: 3, core: false },
+            { id: "g3_7", name: "비브리오패혈증", tr: "Vibrio sepsisi", grade: 3, core: false },
+            { id: "g3_8", name: "발진티푸스", tr: "Tifüs", grade: 3, core: true },
+            { id: "g3_9", name: "쯔쯔가무시증", tr: "Çalılık tifüsü / Tsutsugamushi hastalığı", grade: 3, core: true },
+            { id: "g3_10", name: "렙토스피라증", tr: "Leptospiroz", grade: 3, core: false },
+            { id: "g3_11", name: "공수병", tr: "Kuduz", grade: 3, core: true },
+            { id: "g3_12", name: "신증후군출혈열", tr: "Hemorajik ateş renal sendromu / Hantavirüs", grade: 3, core: true },
+            { id: "g3_13", name: "후천성면역결핍증(AIDS)", tr: "AIDS / Edinilmiş Bağışıklık Eksikliği Sendromu", grade: 3, core: true },
+            { id: "g3_14", name: "황열", tr: "Sarıhumma", grade: 3, core: false },
+            { id: "g3_15", name: "뎅기열", tr: "Dang humması", grade: 3, core: false },
+            { id: "g3_16", name: "지카바이러스감염증", tr: "Zika virüsü enfeksiyonu", grade: 3, core: false }
+        ];
+
+        // 오답 기록 관리
+        const STORAGE_KEY = 'infectious_disease_wrong_counts_v6';
+        let accumulatedMistakeCounts = {};
+        let sessionMistakeCounts = {};
+
+        try {
+            const raw = localStorage.getItem(STORAGE_KEY);
+            if (raw) {
+                const parsed = JSON.parse(raw);
+                if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
+                    accumulatedMistakeCounts = parsed;
+                }
+            }
+        } catch (e) {
+            accumulatedMistakeCounts = {};
+        }
+
+        function saveAccumulatedMistakes() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(accumulatedMistakeCounts));
+            } catch (e) {}
+            updateSavedWrongBadge();
+        }
+
+        function recordMistake(diseaseId) {
+            sessionMistakeCounts[diseaseId] = (sessionMistakeCounts[diseaseId] || 0) + 1;
+            accumulatedMistakeCounts[diseaseId] = (accumulatedMistakeCounts[diseaseId] || 0) + 1;
+            saveAccumulatedMistakes();
+        }
+
+        function updateSavedWrongBadge() {
+            const count = Object.keys(accumulatedMistakeCounts).filter(id => accumulatedMistakeCounts[id] > 0).length;
+            const badge = document.getElementById('savedTotalWrongBadge');
+            if (badge) badge.textContent = `${count}종`;
+        }
+
+        function clearAllSavedMistakes() {
+            accumulatedMistakeCounts = {};
+            saveAccumulatedMistakes();
+            openAccumulatedSummary();
+        }
+
+        // 초경량 효과음 (Web Audio API)
+        let soundEnabled = true;
+        const AudioFX = {
+            ctx: null,
+            init() {
+                if (!this.ctx) {
+                    const AudioContext = window.AudioContext || window.webkitAudioContext;
+                    if (AudioContext) this.ctx = new AudioContext();
+                }
+                if (this.ctx && this.ctx.state === 'suspended') {
+                    this.ctx.resume().catch(() => {});
+                }
+            },
+            playCorrect() {
+                if (!soundEnabled) return;
+                this.init();
+                if (!this.ctx) return;
+                const now = this.ctx.currentTime;
+                const osc = this.ctx.createOscillator();
+                const gain = this.ctx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(620, now);
+                osc.frequency.exponentialRampToValueAtTime(920, now + 0.09);
+                gain.gain.setValueAtTime(0.13, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
+                osc.connect(gain);
+                gain.connect(this.ctx.destination);
+                osc.start(now);
+                osc.stop(now + 0.16);
+            },
+            playWrong() {
+                if (!soundEnabled) return;
+                this.init();
+                if (!this.ctx) return;
+                const now = this.ctx.currentTime;
+                const osc = this.ctx.createOscillator();
+                const gain = this.ctx.createGain();
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(175, now);
+                osc.frequency.linearRampToValueAtTime(125, now + 0.2);
+                gain.gain.setValueAtTime(0.11, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+                osc.connect(gain);
+                gain.connect(this.ctx.destination);
+                osc.start(now);
+                osc.stop(now + 0.22);
+            },
+            playFanfare() {
+                if (!soundEnabled) return;
+                this.init();
+                if (!this.ctx) return;
+                const notes = [523.25, 659.25, 783.99, 1046.50];
+                notes.forEach((freq, idx) => {
+                    const now = this.ctx.currentTime + idx * 0.065;
+                    const osc = this.ctx.createOscillator();
+                    const gain = this.ctx.createGain();
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(freq, now);
+                    gain.gain.setValueAtTime(0.11, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.2);
+                    osc.connect(gain);
+                    gain.connect(this.ctx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.2);
+                });
+            }
+        };
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            const btn = document.getElementById('soundToggleBtn');
+            btn.textContent = soundEnabled ? '🔊 소리' : '🔇 음소거';
+        }
+
+        // Fisher-Yates 무작위 셔플
+        function shuffleArray(array) {
+            const arr = [...array];
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return arr;
+        }
+
+        // 앱 상태 변수
+        let currentMode = 'core';
+        let quizList = [];
+        let currentIndex = 0;
+        let scoreCount = 0;
+        let combo = 0;
+        let maxCombo = 0;
+        let isAnswered = false;
+        let wasWrongOnCurrent = false;
+        let autoNextTimer = null;
+
+        function showScreen(screenId) {
+            cleanupActiveDrag();
+            ['startScreen', 'quizScreen', 'dragGameScreen', 'lineGameScreen', 'resultScreen'].forEach(id => {
+                document.getElementById(id).classList.add('hidden');
+            });
+            document.getElementById('spotlightOverlay').classList.add('hidden');
+            document.getElementById(screenId).classList.remove('hidden');
+
+            const homeBtn = document.getElementById('homeBtn');
+            if (screenId === 'startScreen') {
+                homeBtn.classList.add('hidden');
+            } else {
+                homeBtn.classList.remove('hidden');
+            }
+        }
+
+        function goHome() {
+            clearTimeout(autoNextTimer);
+            cleanupActiveDrag();
+            updateSavedWrongBadge();
+            showScreen('startScreen');
+        }
+
+        // 1. 퀴즈 시작
+        function startQuiz(mode) {
+            currentMode = mode;
+            let pool = [];
+            let badgeText = '';
+
+            if (mode === 'core') {
+                pool = DISEASES.filter(d => d.core);
+                badgeText = '핵심 25선';
+            } else {
+                pool = [...DISEASES];
+                badgeText = '전체 45종';
+            }
+
+            quizList = shuffleArray(pool);
+            currentIndex = 0;
+            scoreCount = 0;
+            combo = 0;
+            maxCombo = 0;
+            sessionMistakeCounts = {};
+
+            document.getElementById('modeBadge').textContent = badgeText;
+            document.getElementById('totalCountText').textContent = quizList.length;
+
+            showScreen('quizScreen');
+            renderQuestion();
+        }
+
+        function restartCurrentMode() {
+            startQuiz(currentMode);
+        }
+
+        // 문제 렌더링
+        function renderQuestion() {
+            isAnswered = false;
+            wasWrongOnCurrent = false;
+            clearTimeout(autoNextTimer);
+            document.getElementById('spotlightOverlay').classList.add('hidden');
+
+            const q = quizList[currentIndex];
+            const total = quizList.length;
+
+            document.getElementById('currentIndexText').textContent = currentIndex + 1;
+            document.getElementById('progressBar').style.width = `${Math.max(4, (currentIndex / total) * 100)}%`;
+
+            const acc = currentIndex === 0 ? 0 : Math.round((scoreCount / currentIndex) * 100);
+            document.getElementById('accuracyText').textContent = `${acc}%`;
+
+            const comboBadge = document.getElementById('comboBadge');
+            if (combo >= 2) {
+                comboBadge.textContent = `🔥 ${combo}연속`;
+                comboBadge.classList.remove('hidden');
+            } else {
+                comboBadge.classList.add('hidden');
+            }
+
+            const card = document.getElementById('questionCard');
+            card.className = "bg-white rounded-3xl shadow-lg border-2 border-transparent transition-all duration-150 relative z-20 px-5 py-9 sm:px-8 sm:py-11 text-center flex flex-col items-center justify-center min-h-[210px] sm:min-h-[240px] animate-pop";
+
+            document.getElementById('diseaseName').textContent = q.name;
+            document.getElementById('diseaseTurkish').textContent = q.tr;
+            document.getElementById('speechBubbleBox').classList.add('hidden');
+
+            [1, 2, 3].forEach(g => {
+                const btn = document.getElementById(`btnGrade${g}`);
+                const arrow = document.getElementById(`arrowGrade${g}`);
+                btn.disabled = false;
+                btn.className = "w-full grade-btn bg-white hover:bg-slate-50 active:scale-95 border-2 border-slate-300 rounded-2xl py-6 sm:py-7 px-2 shadow-md transition-transform duration-75 flex items-center justify-center relative";
+                btn.innerHTML = `<span class="text-2xl sm:text-3xl font-black text-slate-800">제${g}급</span>`;
+                arrow.classList.add('hidden');
+            });
+        }
+
+        // 버튼 클릭 처리
+        function handleGradeClick(selectedGrade) {
+            const q = quizList[currentIndex];
+
+            // 오답 후 빛나는 정답 버튼 터치 시 0.15초 만에 다음 문제로 전환
+            if (isAnswered && wasWrongOnCurrent && selectedGrade === q.grade) {
+                AudioFX.playCorrect();
+                const btn = document.getElementById(`btnGrade${q.grade}`);
+                btn.disabled = true;
+                autoNextTimer = setTimeout(() => {
+                    nextQuestion();
+                }, 150);
+                return;
+            }
+
+            if (isAnswered) return;
+            isAnswered = true;
+
+            const isCorrect = (selectedGrade === q.grade);
+            const card = document.getElementById('questionCard');
+            const bubbleBox = document.getElementById('speechBubbleBox');
+            const bubbleHeader = document.getElementById('speechBubbleHeader');
+
+            const bConfig = GRADE_BUBBLE_CONFIG[q.grade];
+            bubbleHeader.textContent = bConfig.speechText;
+            bubbleHeader.className = `inline-block px-5 py-2 rounded-2xl font-black text-base sm:text-xl shadow-md ${bConfig.tailColorClass}`;
+
+            if (isCorrect) {
+                AudioFX.playCorrect();
+                wasWrongOnCurrent = false;
+                scoreCount++;
+                combo++;
+                if (combo > maxCombo) maxCombo = combo;
+
+                [1, 2, 3].forEach(g => {
+                    const btn = document.getElementById(`btnGrade${g}`);
+                    btn.disabled = true;
+                    if (g === q.grade) {
+                        btn.className = "w-full grade-btn bg-blue-600 text-white border-2 border-blue-300 ring-4 ring-blue-400/70 scale-105 rounded-2xl py-6 sm:py-7 px-2 shadow-xl shadow-blue-300 transition-all duration-100 flex items-center justify-center relative";
+                        btn.innerHTML = `<span class="text-2xl sm:text-3xl font-black text-white">⭕ 제${g}급</span>`;
+                    } else {
+                        btn.className = "w-full grade-btn bg-gray-200 text-gray-400 border-2 border-gray-300 opacity-50 rounded-2xl py-6 sm:py-7 px-2 transition-all duration-100 flex items-center justify-center relative";
+                        btn.innerHTML = `<span class="text-2xl sm:text-3xl font-black text-gray-400">제${g}급</span>`;
+                    }
+                });
+
+                card.classList.add('border-blue-500');
+
+                if (combo >= 2) {
+                    const comboBadge = document.getElementById('comboBadge');
+                    comboBadge.textContent = `🔥 ${combo}연속`;
+                    comboBadge.classList.remove('hidden');
+                }
+
+                // 0.38초 자동 전환
+                autoNextTimer = setTimeout(() => {
+                    nextQuestion();
+                }, 380);
+            } else {
+                AudioFX.playWrong();
+                wasWrongOnCurrent = true;
+                combo = 0;
+                document.getElementById('comboBadge').classList.add('hidden');
+                recordMistake(q.id);
+
+                document.getElementById('spotlightOverlay').classList.remove('hidden');
+
+                [1, 2, 3].forEach(g => {
+                    const btn = document.getElementById(`btnGrade${g}`);
+                    const arrow = document.getElementById(`arrowGrade${g}`);
+
+                    if (g === q.grade) {
+                        btn.disabled = false;
+                        btn.className = "w-full grade-btn neon-blue-target border-2 rounded-2xl py-6 sm:py-7 px-2 transition-all flex items-center justify-center relative cursor-pointer";
+                        btn.innerHTML = `<span class="text-2xl sm:text-3xl font-black text-white">제${g}급</span>`;
+                        arrow.classList.remove('hidden');
+                    } else if (g === selectedGrade) {
+                        btn.disabled = true;
+                        btn.className = "w-full grade-btn bg-gray-300 text-gray-500 border-2 border-gray-400 opacity-80 animate-shake-hard rounded-2xl py-6 sm:py-7 px-2 transition-all flex items-center justify-center relative";
+                        btn.innerHTML = `<span class="text-2xl sm:text-3xl font-black text-gray-500 line-through">❌ 제${g}급</span>`;
+                    } else {
+                        btn.disabled = true;
+                        btn.className = "w-full grade-btn bg-gray-200 text-gray-400 border-2 border-gray-300 opacity-40 rounded-2xl py-6 sm:py-7 px-2 transition-all flex items-center justify-center relative";
+                        btn.innerHTML = `<span class="text-2xl sm:text-3xl font-black text-gray-400">제${g}급</span>`;
+                    }
+                });
+
+                card.classList.add('border-gray-400', 'animate-shake-hard');
+            }
+
+            bubbleBox.classList.remove('hidden');
+
+            const acc = Math.round((scoreCount / (currentIndex + 1)) * 100);
+            document.getElementById('accuracyText').textContent = `${acc}%`;
+        }
+
+        // 다음 문제 진행 (10문제마다 선 연결 / 5문제마다 랜덤 6개 드래그 분류)
+        function nextQuestion() {
+            clearTimeout(autoNextTimer);
+            document.getElementById('spotlightOverlay').classList.add('hidden');
+            currentIndex++;
+
+            if (currentIndex >= quizList.length) {
+                showResults();
+                return;
+            }
+
+            if (currentIndex > 0 && currentIndex % 10 === 0) {
+                startLineMiniGame(false);
+                return;
+            }
+
+            if (currentIndex > 0 && currentIndex % 5 === 0) {
+                startDragMiniGame(false);
+                return;
+            }
+
+            renderQuestion();
+        }
+
+        // =========================================================================
+        // 3A. 중간 미니게임 ①: 완전 무작위 6개 병명 드래그 & 드롭 / 원탭 분류
+        // =========================================================================
+        let dragItems = [];
+        let dragSolved = 0;
+        let selectedChipId = null;
+        let isStandaloneDrag = false;
+        let activeDragState = null;
+
+        function cleanupActiveDrag() {
+            if (activeDragState && activeDragState.ghostEl) {
+                activeDragState.ghostEl.remove();
+            }
+            activeDragState = null;
+            document.querySelectorAll('.floating-drag-ghost').forEach(el => el.remove());
+            clearZoneHighlights();
+        }
+
+        function launchStandaloneDragGame() {
+            startDragMiniGame(true);
+        }
+
+        function startDragMiniGame(standalone) {
+            cleanupActiveDrag();
+            isStandaloneDrag = standalone;
+            dragSolved = 0;
+            selectedChipId = null;
+            document.getElementById('dragSolvedCount').textContent = '0';
+            document.getElementById('dragFeedbackToast').textContent = '';
+
+            [1, 2, 3].forEach(g => {
+                document.getElementById(`lockedList${g}`).innerHTML = '';
+            });
+
+            // 45종 전체 풀에서 완전 랜덤 6개 추출
+            dragItems = shuffleArray(DISEASES).slice(0, 6).map(d => ({ ...d, locked: false }));
+
+            renderDragPool();
+            showScreen('dragGameScreen');
+        }
+
+        function renderDragPool() {
+            cleanupActiveDrag();
+            const poolEl = document.getElementById('dragPool');
+            poolEl.innerHTML = '';
+
+            dragItems.forEach(item => {
+                if (item.locked) return;
+
+                const chip = document.createElement('div');
+                chip.id = `chip_${item.id}`;
+                chip.draggable = false;
+                chip.dataset.id = item.id;
+
+                const isSelected = (selectedChipId === item.id);
+                chip.className = `drag-chip rounded-xl px-2 py-2.5 text-center border-2 transition-colors duration-100 shadow-sm flex flex-col items-center justify-center min-h-[54px] ${
+                    isSelected
+                        ? 'bg-blue-600 text-white border-blue-700 ring-2 ring-blue-300 shadow-md'
+                        : 'bg-white active:bg-blue-50 text-slate-800 border-slate-300'
+                }`;
+                chip.innerHTML = `
+                    <div class="font-extrabold text-xs sm:text-sm break-keep leading-tight pointer-events-none">${item.name}</div>
+                    <div class="text-[10px] ${isSelected ? 'text-blue-100' : 'text-slate-400'} mt-0.5 leading-tight break-keep pointer-events-none">${item.tr}</div>
+                `;
+
+                chip.addEventListener('pointerdown', (e) => {
+                    if (e.pointerType === 'mouse' && e.button !== 0) return;
+                    cleanupActiveDrag();
+                    e.preventDefault();
+
+                    try {
+                        chip.setPointerCapture(e.pointerId);
+                    } catch (err) {}
+
+                    activeDragState = {
+                        pointerId: e.pointerId,
+                        itemId: item.id,
+                        chipEl: chip,
+                        ghostEl: null,
+                        startX: e.clientX,
+                        startY: e.clientY,
+                        moved: false
+                    };
+                });
+
+                chip.addEventListener('pointermove', (e) => {
+                    if (!activeDragState || activeDragState.pointerId !== e.pointerId || activeDragState.itemId !== item.id) return;
+
+                    const dx = e.clientX - activeDragState.startX;
+                    const dy = e.clientY - activeDragState.startY;
+
+                    if (!activeDragState.moved && (Math.abs(dx) > 7 || Math.abs(dy) > 7)) {
+                        activeDragState.moved = true;
+                        selectedChipId = null;
+
+                        const ghost = document.createElement('div');
+                        ghost.className = 'floating-drag-ghost fixed z-50 pointer-events-none bg-blue-600 text-white font-black text-xs sm:text-sm px-3.5 py-2 rounded-xl shadow-2xl border-2 border-white text-center';
+                        ghost.innerHTML = `<div>${item.name}</div><div class="text-[10px] text-blue-100 font-normal">${item.tr}</div>`;
+                        document.body.appendChild(ghost);
+                        activeDragState.ghostEl = ghost;
+                        chip.style.opacity = '0.3';
+                    }
+
+                    if (activeDragState.moved && activeDragState.ghostEl) {
+                        const gw = activeDragState.ghostEl.offsetWidth;
+                        const gh = activeDragState.ghostEl.offsetHeight;
+                        activeDragState.ghostEl.style.left = `${e.clientX - gw / 2}px`;
+                        activeDragState.ghostEl.style.top = `${e.clientY - gh / 2}px`;
+                        highlightHoveredZone(e.clientX, e.clientY);
+                    }
+                });
+
+                const finishPointer = (e, isCancelled) => {
+                    if (!activeDragState || activeDragState.pointerId !== e.pointerId || activeDragState.itemId !== item.id) return;
+
+                    const wasMoved = activeDragState.moved;
+                    const dropX = e.clientX;
+                    const dropY = e.clientY;
+
+                    try {
+                        if (chip.hasPointerCapture(e.pointerId)) {
+                            chip.releasePointerCapture(e.pointerId);
+                        }
+                    } catch (err) {}
+
+                    chip.style.opacity = '1';
+                    cleanupActiveDrag();
+
+                    if (isCancelled) return;
+
+                    if (wasMoved) {
+                        const targetGrade = getDropZoneAtPoint(dropX, dropY);
+                        if (targetGrade) {
+                            attemptDropItem(item.id, targetGrade);
+                        }
+                    } else {
+                        selectedChipId = (selectedChipId === item.id) ? null : item.id;
+                        renderDragPool();
+                    }
+                };
+
+                chip.addEventListener('pointerup', (e) => finishPointer(e, false));
+                chip.addEventListener('pointercancel', (e) => finishPointer(e, true));
+
+                poolEl.appendChild(chip);
+            });
+        }
+
+        function getDropZoneAtPoint(x, y) {
+            for (let g = 1; g <= 3; g++) {
+                const zone = document.getElementById(`dropZone${g}`);
+                if (!zone) continue;
+                const rect = zone.getBoundingClientRect();
+                if (x >= rect.left && x <= rect.right && y >= rect.top && y <= rect.bottom) {
+                    return g;
+                }
+            }
+            return null;
+        }
+
+        function highlightHoveredZone(x, y) {
+            const hoveredGrade = getDropZoneAtPoint(x, y);
+            for (let g = 1; g <= 3; g++) {
+                const zone = document.getElementById(`dropZone${g}`);
+                if (!zone) continue;
+                if (g === hoveredGrade) {
+                    zone.classList.add('ring-4', 'ring-blue-400', 'scale-[1.02]');
+                } else {
+                    zone.classList.remove('ring-4', 'ring-blue-400', 'scale-[1.02]');
+                }
+            }
+        }
+
+        function clearZoneHighlights() {
+            for (let g = 1; g <= 3; g++) {
+                const zone = document.getElementById(`dropZone${g}`);
+                if (zone) zone.classList.remove('ring-4', 'ring-blue-400', 'scale-[1.02]');
+            }
+        }
+
+        function handleZoneTap(grade) {
+            if (selectedChipId) {
+                attemptDropItem(selectedChipId, grade);
+            }
+        }
+
+        function attemptDropItem(itemId, targetGrade) {
+            cleanupActiveDrag();
+            const item = dragItems.find(d => d.id === itemId);
+            if (!item || item.locked) return;
+
+            const toast = document.getElementById('dragFeedbackToast');
+            const zoneEl = document.getElementById(`dropZone${targetGrade}`);
+
+            if (item.grade === targetGrade) {
+                AudioFX.playCorrect();
+                item.locked = true;
+                selectedChipId = null;
+                dragSolved++;
+                document.getElementById('dragSolvedCount').textContent = dragSolved;
+
+                // 정답 칸에 들어가면 '고정' 라벨 없이 파란 카드로 잠금
+                const lockedList = document.getElementById(`lockedList${targetGrade}`);
+                const fixedCard = document.createElement('div');
+                fixedCard.className = 'bg-blue-600 text-white font-bold text-[11px] sm:text-xs px-2 py-1.5 rounded-lg shadow-sm text-center animate-pop break-keep select-none pointer-events-none';
+                fixedCard.innerHTML = `<div>${item.name}</div><div class="text-[9px] text-blue-100 font-normal mt-0.5">${item.tr}</div>`;
+                lockedList.appendChild(fixedCard);
+
+                toast.textContent = '';
+                renderDragPool();
+
+                if (dragSolved === 6) {
+                    AudioFX.playFanfare();
+                    toast.className = 'h-6 text-center text-xs sm:text-sm font-black text-blue-600';
+                    toast.textContent = '🎉 완료!';
+
+                    setTimeout(() => {
+                        if (isStandaloneDrag) {
+                            goHome();
+                        } else {
+                            showScreen('quizScreen');
+                            renderQuestion();
+                        }
+                    }, 480);
+                }
+            } else {
+                AudioFX.playWrong();
+                recordMistake(item.id);
+                zoneEl.classList.add('animate-shake-hard', 'bg-red-200');
+                setTimeout(() => {
+                    zoneEl.classList.remove('animate-shake-hard', 'bg-red-200');
+                }, 340);
+
+                toast.className = 'h-6 text-center text-xs sm:text-sm font-black text-rose-600';
+                toast.textContent = `❌ ${item.name} (${GRADE_BUBBLE_CONFIG[item.grade].speechText})`;
+                selectedChipId = null;
+                renderDragPool();
+            }
+        }
+
+        window.addEventListener('blur', cleanupActiveDrag);
+
+        // =========================================================================
+        // 3B. 중간 미니게임 ②: 3개 병명 ↔ 제1급·제2급·제3급 선으로 연결하기
+        // =========================================================================
+        let lineItems = [];
+        let lineConnections = [];
+        let selectedLineLeftId = null;
+        let isStandaloneLine = false;
+        let tempDragLine = null;
+
+        function launchStandaloneLineGame() {
+            startLineMiniGame(true);
+        }
+
+        function startLineMiniGame(standalone) {
+            isStandaloneLine = standalone;
+            lineConnections = [];
+            selectedLineLeftId = null;
+            tempDragLine = null;
+            document.getElementById('lineSolvedCount').textContent = '0';
+            document.getElementById('lineFeedbackToast').textContent = '';
+
+            const pick1 = shuffleArray(DISEASES.filter(d => d.grade === 1))[0];
+            const pick2 = shuffleArray(DISEASES.filter(d => d.grade === 2))[0];
+            const pick3 = shuffleArray(DISEASES.filter(d => d.grade === 3))[0];
+            lineItems = shuffleArray([pick1, pick2, pick3]);
+
+            renderLineGameBoard();
+            showScreen('lineGameScreen');
+            requestAnimationFrame(() => redrawAllLines());
+        }
+
+        function renderLineGameBoard() {
+            const leftCol = document.getElementById('lineLeftCol');
+            const rightCol = document.getElementById('lineRightCol');
+            leftCol.innerHTML = '';
+            rightCol.innerHTML = '';
+
+            lineItems.forEach(item => {
+                const isConnected = lineConnections.some(c => c.diseaseId === item.id);
+                const isSelected = (selectedLineLeftId === item.id);
+
+                const node = document.createElement('div');
+                node.id = `lineLeft_${item.id}`;
+                node.dataset.id = item.id;
+                node.className = `relative rounded-2xl px-3 py-3 border-2 font-black text-xs sm:text-sm text-center transition-all cursor-pointer flex flex-col items-center justify-center min-h-[66px] ${
+                    isConnected
+                        ? 'bg-blue-600 text-white border-blue-700 shadow-md'
+                        : isSelected
+                            ? 'bg-teal-600 text-white border-teal-700 ring-4 ring-teal-300 scale-[1.02]'
+                            : 'bg-white hover:bg-teal-50 text-slate-800 border-slate-300 shadow-sm'
+                }`;
+                node.innerHTML = `
+                    <span class="break-keep pr-2 leading-tight pointer-events-none">${item.name}</span>
+                    <span class="text-[10px] font-medium ${isConnected || isSelected ? 'text-blue-100' : 'text-slate-400'} mt-0.5 pr-2 break-keep leading-tight pointer-events-none">${item.tr}</span>
+                    <span id="dotLeft_${item.id}" class="absolute -right-2.5 w-5 h-5 rounded-full border-2 border-white shadow pointer-events-none ${
+                        isConnected ? 'bg-blue-500' : isSelected ? 'bg-teal-500' : 'bg-slate-400'
+                    }"></span>
+                `;
+
+                if (!isConnected) {
+                    node.addEventListener('pointerdown', (e) => handleLineLeftPointerDown(e, item, node));
+                }
+
+                leftCol.appendChild(node);
+            });
+
+            [1, 2, 3].forEach(grade => {
+                const isConnected = lineConnections.some(c => c.grade === grade);
+                const gradeColors = {
+                    1: { base: 'bg-rose-50 border-rose-300 text-rose-800', dot: 'bg-rose-500' },
+                    2: { base: 'bg-amber-50 border-amber-300 text-amber-800', dot: 'bg-amber-500' },
+                    3: { base: 'bg-emerald-50 border-emerald-300 text-emerald-800', dot: 'bg-emerald-500' }
+                };
+
+                const node = document.createElement('div');
+                node.id = `lineRight_${grade}`;
+                node.dataset.grade = grade;
+                node.className = `relative rounded-2xl px-2 py-3 border-2 font-black text-sm sm:text-base text-center transition-all cursor-pointer flex items-center justify-center min-h-[66px] ${
+                    isConnected
+                        ? 'bg-blue-600 text-white border-blue-700 shadow-md'
+                        : `${gradeColors[grade].base} active:brightness-95 shadow-sm`
+                }`;
+                node.innerHTML = `
+                    <span id="dotRight_${grade}" class="absolute -left-2.5 w-5 h-5 rounded-full border-2 border-white shadow pointer-events-none ${
+                        isConnected ? 'bg-blue-500' : gradeColors[grade].dot
+                    }"></span>
+                    <span class="pl-2 pointer-events-none">제${grade}급</span>
+                `;
+
+                if (!isConnected) {
+                    node.addEventListener('click', () => {
+                        if (selectedLineLeftId) {
+                            attemptConnectLine(selectedLineLeftId, grade);
+                        }
+                    });
+                }
+
+                rightCol.appendChild(node);
+            });
+        }
+
+        function handleLineLeftPointerDown(e, item, nodeEl) {
+            e.preventDefault();
+            selectedLineLeftId = item.id;
+            renderLineGameBoard();
+            redrawAllLines();
+
+            const board = document.getElementById('lineBoardContainer');
+            const boardRect = board.getBoundingClientRect();
+            const startDot = document.getElementById(`dotLeft_${item.id}`).getBoundingClientRect();
+            const startX = startDot.left + startDot.width / 2 - boardRect.left;
+            const startY = startDot.top + startDot.height / 2 - boardRect.top;
+
+            let moved = false;
+            const activePointerId = e.pointerId;
+
+            const onMove = (moveEvt) => {
+                if (moveEvt.pointerId !== activePointerId) return;
+                moved = true;
+                const curX = moveEvt.clientX - boardRect.left;
+                const curY = moveEvt.clientY - boardRect.top;
+                tempDragLine = { x1: startX, y1: startY, x2: curX, y2: curY };
+                redrawAllLines();
+
+                for (let g = 1; g <= 3; g++) {
+                    const rNode = document.getElementById(`lineRight_${g}`);
+                    if (!rNode) continue;
+                    const rRect = rNode.getBoundingClientRect();
+                    if (moveEvt.clientX >= rRect.left - 14 && moveEvt.clientX <= rRect.right + 14 &&
+                        moveEvt.clientY >= rRect.top - 10 && moveEvt.clientY <= rRect.bottom + 10) {
+                        rNode.classList.add('ring-4', 'ring-blue-400');
+                    } else {
+                        rNode.classList.remove('ring-4', 'ring-blue-400');
+                    }
+                }
+            };
+
+            const onUp = (upEvt) => {
+                if (upEvt.pointerId !== activePointerId) return;
+                window.removeEventListener('pointermove', onMove);
+                window.removeEventListener('pointerup', onUp);
+                window.removeEventListener('pointercancel', onUp);
+                tempDragLine = null;
+                for (let g = 1; g <= 3; g++) {
+                    const rNode = document.getElementById(`lineRight_${g}`);
+                    if (rNode) rNode.classList.remove('ring-4', 'ring-blue-400');
+                }
+
+                if (moved) {
+                    let matchedGrade = null;
+                    for (let g = 1; g <= 3; g++) {
+                        const rNode = document.getElementById(`lineRight_${g}`);
+                        const rRect = rNode.getBoundingClientRect();
+                        if (upEvt.clientX >= rRect.left - 14 && upEvt.clientX <= rRect.right + 14 &&
+                            upEvt.clientY >= rRect.top - 10 && upEvt.clientY <= rRect.bottom + 10) {
+                            matchedGrade = g;
+                            break;
+                        }
+                    }
+                    if (matchedGrade) {
+                        attemptConnectLine(item.id, matchedGrade);
+                    } else {
+                        redrawAllLines();
+                    }
+                }
+            };
+
+            window.addEventListener('pointermove', onMove);
+            window.addEventListener('pointerup', onUp);
+            window.addEventListener('pointercancel', onUp);
+        }
+
+        function attemptConnectLine(diseaseId, targetGrade) {
+            const item = lineItems.find(d => d.id === diseaseId);
+            if (!item) return;
+
+            const toast = document.getElementById('lineFeedbackToast');
+
+            if (item.grade === targetGrade) {
+                AudioFX.playCorrect();
+                lineConnections.push({ diseaseId: item.id, grade: targetGrade });
+                selectedLineLeftId = null;
+
+                document.getElementById('lineSolvedCount').textContent = lineConnections.length;
+                toast.textContent = '';
+
+                renderLineGameBoard();
+                redrawAllLines();
+
+                if (lineConnections.length === 3) {
+                    AudioFX.playFanfare();
+                    toast.className = 'h-6 text-center text-xs sm:text-sm font-black text-blue-600';
+                    toast.textContent = '🎉 완료!';
+
+                    setTimeout(() => {
+                        if (isStandaloneLine) {
+                            goHome();
+                        } else {
+                            showScreen('quizScreen');
+                            renderQuestion();
+                        }
+                    }, 480);
+                }
+            } else {
+                AudioFX.playWrong();
+                recordMistake(item.id);
+                flashWrongLine(diseaseId, targetGrade);
+
+                const rightNode = document.getElementById(`lineRight_${targetGrade}`);
+                if (rightNode) {
+                    rightNode.classList.add('animate-shake-hard');
+                    setTimeout(() => rightNode.classList.remove('animate-shake-hard'), 340);
+                }
+
+                toast.className = 'h-6 text-center text-xs sm:text-sm font-black text-rose-600';
+                toast.textContent = `❌ ${item.name} (${GRADE_BUBBLE_CONFIG[item.grade].speechText})`;
+                selectedLineLeftId = null;
+                renderLineGameBoard();
+                redrawAllLines();
+            }
+        }
+
+        function flashWrongLine(diseaseId, targetGrade) {
+            const board = document.getElementById('lineBoardContainer');
+            const svg = document.getElementById('lineSvgCanvas');
+            const dLeft = document.getElementById(`dotLeft_${diseaseId}`);
+            const dRight = document.getElementById(`dotRight_${targetGrade}`);
+            if (!board || !svg || !dLeft || !dRight) return;
+
+            const bRect = board.getBoundingClientRect();
+            const lRect = dLeft.getBoundingClientRect();
+            const rRect = dRight.getBoundingClientRect();
+
+            const x1 = lRect.left + lRect.width / 2 - bRect.left;
+            const y1 = lRect.top + lRect.height / 2 - bRect.top;
+            const x2 = rRect.left + rRect.width / 2 - bRect.left;
+            const y2 = rRect.top + rRect.height / 2 - bRect.top;
+
+            const wrongLine = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+            wrongLine.setAttribute('x1', x1);
+            wrongLine.setAttribute('y1', y1);
+            wrongLine.setAttribute('x2', x2);
+            wrongLine.setAttribute('y2', y2);
+            wrongLine.setAttribute('stroke', '#EF4444');
+            wrongLine.setAttribute('stroke-width', '5');
+            wrongLine.setAttribute('stroke-dasharray', '7 5');
+            wrongLine.setAttribute('stroke-linecap', 'round');
+            svg.appendChild(wrongLine);
+
+            setTimeout(() => wrongLine.remove(), 360);
+        }
+
+        function redrawAllLines() {
+            const board = document.getElementById('lineBoardContainer');
+            const svg = document.getElementById('lineSvgCanvas');
+            if (!board || !svg) return;
+
+            svg.innerHTML = '';
+            const bRect = board.getBoundingClientRect();
+
+            lineConnections.forEach(conn => {
+                const dLeft = document.getElementById(`dotLeft_${conn.diseaseId}`);
+                const dRight = document.getElementById(`dotRight_${conn.grade}`);
+                if (!dLeft || !dRight) return;
+
+                const lRect = dLeft.getBoundingClientRect();
+                const rRect = dRight.getBoundingClientRect();
+
+                const x1 = lRect.left + lRect.width / 2 - bRect.left;
+                const y1 = lRect.top + lRect.height / 2 - bRect.top;
+                const x2 = rRect.left + rRect.width / 2 - bRect.left;
+                const y2 = rRect.top + rRect.height / 2 - bRect.top;
+
+                const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+                line.setAttribute('x1', x1);
+                line.setAttribute('y1', y1);
+                line.setAttribute('x2', x2);
+                line.setAttribute('y2', y2);
+                line.setAttribute('stroke', '#2563EB');
+                line.setAttribute('stroke-width', '5');
+                line.setAttribute('stroke-linecap', 'round');
+                svg.appendChild(line);
+            });
+
+            if (tempDragLine) {
+                const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+                line.setAttribute('x1', tempDragLine.x1);
+                line.setAttribute('y1', tempDragLine.y1);
+                line.setAttribute('x2', tempDragLine.x2);
+                line.setAttribute('y2', tempDragLine.y2);
+                line.setAttribute('stroke', '#0D9488');
+                line.setAttribute('stroke-width', '4');
+                line.setAttribute('stroke-dasharray', '6 4');
+                line.setAttribute('stroke-linecap', 'round');
+                svg.appendChild(line);
+            }
+        }
+
+        window.addEventListener('resize', () => {
+            if (!document.getElementById('lineGameScreen').classList.contains('hidden')) {
+                redrawAllLines();
+            }
+        });
+
+        // =========================================================================
+        // 4. 결과 및 오답 1급 · 2급 · 3급 요약표
+        // =========================================================================
+        function showResults() {
+            showScreen('resultScreen');
+
+            const total = quizList.length;
+            const finalScore = Math.round((scoreCount / total) * 100);
+
+            document.getElementById('scoreSummaryGrid').classList.remove('hidden');
+            document.getElementById('restartBtnInResult').classList.remove('hidden');
+            document.getElementById('resultTitleText').textContent = "시험 완료!";
+            document.getElementById('finalScoreText').textContent = `${finalScore}점`;
+            document.getElementById('finalCountText').textContent = `${scoreCount} / ${total}`;
+            document.getElementById('finalMaxComboText').textContent = `${maxCombo}연속`;
+
+            const emojiEl = document.getElementById('resultEmoji');
+            if (finalScore === 100 && Object.keys(sessionMistakeCounts).length === 0) {
+                emojiEl.textContent = "👑";
+            } else if (finalScore >= 80) {
+                emojiEl.textContent = "🎉";
+            } else if (finalScore >= 60) {
+                emojiEl.textContent = "💪";
+            } else {
+                emojiEl.textContent = "📋";
+            }
+
+            document.getElementById('categorizedHeaderTitle').textContent = "📋 이번 시험 오답 (1급 · 2급 · 3급)";
+            renderCategorizedMistakes(sessionMistakeCounts, false);
+        }
+
+        function openAccumulatedSummary() {
+            showScreen('resultScreen');
+            document.getElementById('scoreSummaryGrid').classList.add('hidden');
+            document.getElementById('restartBtnInResult').classList.add('hidden');
+            document.getElementById('resultEmoji').textContent = "📋";
+            document.getElementById('resultTitleText').textContent = "오답 급수별 요약표";
+            document.getElementById('categorizedHeaderTitle').textContent = "📋 누적 오답 (1급 · 2급 · 3급)";
+
+            renderCategorizedMistakes(accumulatedMistakeCounts, true);
+        }
+
+        function renderCategorizedMistakes(countsMap, isAccumulatedView) {
+            const clearBtn = document.getElementById('clearSavedMistakesBtn');
+            const perfectBox = document.getElementById('perfectZeroMistakeBox');
+            const gridBox = document.getElementById('categorizedMistakeGrid');
+
+            const grouped = { 1: [], 2: [], 3: [] };
+            Object.entries(countsMap).forEach(([id, count]) => {
+                if (count <= 0) return;
+                const d = DISEASES.find(item => item.id === id);
+                if (d) {
+                    grouped[d.grade].push({ ...d, wrongCount: count });
+                }
+            });
+
+            [1, 2, 3].forEach(g => {
+                grouped[g].sort((a, b) => b.wrongCount - a.wrongCount);
+            });
+
+            const totalDistinctWrong = grouped[1].length + grouped[2].length + grouped[3].length;
+
+            if (isAccumulatedView && totalDistinctWrong > 0) {
+                clearBtn.classList.remove('hidden');
+            } else {
+                clearBtn.classList.add('hidden');
+            }
+
+            if (totalDistinctWrong === 0) {
+                perfectBox.classList.remove('hidden');
+                perfectBox.querySelector('.font-black').textContent = isAccumulatedView
+                    ? "기록된 오답이 없습니다!"
+                    : "틀린 병명이 없습니다!";
+                gridBox.classList.add('hidden');
+                return;
+            }
+
+            perfectBox.classList.add('hidden');
+            gridBox.classList.remove('hidden');
+
+            const badgeColors = {
+                1: 'bg-rose-100 text-rose-700 border-rose-200',
+                2: 'bg-amber-100 text-amber-800 border-amber-200',
+                3: 'bg-emerald-100 text-emerald-800 border-emerald-200'
+            };
+
+            [1, 2, 3].forEach(g => {
+                const listEl = document.getElementById(`wrongListGrade${g}`);
+                const countBadge = document.getElementById(`wrongCountGrade${g}`);
+                const items = grouped[g];
+
+                countBadge.textContent = `${items.length}개`;
+                listEl.innerHTML = '';
+
+                if (items.length === 0) {
+                    listEl.innerHTML = `<div class="text-xs text-slate-400 text-center py-4 font-medium">-</div>`;
+                } else {
+                    items.forEach(item => {
+                        const row = document.createElement('div');
+                        row.className = 'bg-white rounded-xl px-2.5 py-2 border border-slate-200/90 shadow-sm flex items-center justify-between gap-1.5';
+                        row.innerHTML = `
+                            <div class="min-w-0">
+                                <div class="font-extrabold text-slate-800 text-xs sm:text-sm break-keep leading-tight">${item.name}</div>
+                                <div class="text-[10px] text-slate-400 mt-0.5 break-keep leading-tight">${item.tr}</div>
+                            </div>
+                            ${item.wrongCount > 1 ? `<span class="text-[10px] font-black px-1.5 py-0.5 rounded-md border shrink-0 ${badgeColors[g]}">${item.wrongCount}회</span>` : ''}
+                        `;
+                        listEl.appendChild(row);
+                    });
+                }
+            });
+        }
+
+        // 키보드 단축키 (1, 2, 3)
+        document.addEventListener('keydown', (e) => {
+            if (document.getElementById('quizScreen').classList.contains('hidden')) return;
+            if (e.key === '1') handleGradeClick(1);
+            if (e.key === '2') handleGradeClick(2);
+            if (e.key === '3') handleGradeClick(3);
+        });
+
+        updateSavedWrongBadge();
+    </script>
+</body>
+</html>
